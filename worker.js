@@ -11,6 +11,7 @@
 
 const FROM = 'Embolization Inc Website <website@embolizationinc.com>';
 const TO = [
+  'inquire@embolizationinc.com',
   'madeline.jones@boulderiq.com',
   'jdeluca@embolizationinc.com',
   'jim.kasic@embolizationinc.com',

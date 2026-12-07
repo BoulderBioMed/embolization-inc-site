@@ -41,7 +41,7 @@ Same setup as boulderpackagetest.com: the form posts to `/api/contact`, a small 
 handler in `worker.js`, which emails the enquiry through [Resend](https://resend.com).
 
 - **From:** `website@embolizationinc.com` · **Reply-To:** the visitor's email, so Reply goes to them
-- **To:** Madeline Jones, J. DeLuca and Jim Kasic — the `TO` list at the top of `worker.js`; edit it there
+- **To:** inquire@embolizationinc.com, Madeline Jones, J. DeLuca and Jim Kasic — the `TO` list at the top of `worker.js`; edit it there
 - **Needs:** the secret `RESEND_API_KEY` set on the Cloudflare Worker, and `embolizationinc.com`
   verified as a sending domain in Resend
 - **Spam:** the hidden `_honey` field is checked in the browser and again on the server
