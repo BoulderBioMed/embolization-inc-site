@@ -73,23 +73,11 @@ Worth a careful read:
 
 ---
 
-## 4. Confirm the contact form is delivering
+## 4. Contact form
 
-The form posts to FormSubmit, which was activated on 1 September 2026, and should deliver to
-`inquire@embolizationinc.com`.
-
-**Still to do:** submit the form on https://www.embolizationinc.com with your own email in the message,
-and confirm it arrives at `inquire@embolizationinc.com`. It was only tested on the staging URL before
-the site went live.
-
-The endpoint is one constant at the top of `assets/js/main.js`:
-
-```js
-var FORM_ENDPOINT = 'https://formsubmit.co/ajax/inquire@embolizationinc.com';
-```
-
-Swap that line to move to any other provider. If the endpoint ever fails, the form falls back to a
-pre-filled `mailto:` link rather than silently dropping the submission.
+Moved from FormSubmit to Resend in December 2026, matching boulderpackagetest.com. See the
+contact form section of `README.md`. After any change, submit the live form once and confirm the
+email arrives.
 
 ---
 

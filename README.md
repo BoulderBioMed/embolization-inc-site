@@ -17,6 +17,8 @@ how the domain is set up, and what's left.
 index.html              the entire site — one page, anchor navigation
 assets/css/styles.css   all styling
 assets/js/main.js       nav, scroll reveals, stat counters, contact form
+worker.js               POST /api/contact → email via Resend (everything else is static)
+wrangler.jsonc          Cloudflare Worker config
 assets/img/             CT and MRI figures + brand mark
 robots.txt  sitemap.xml  vercel.json
 ```
@@ -35,24 +37,19 @@ python -m http.server 8899 --directory .
 
 ## The contact form
 
-`assets/js/main.js` defines the endpoint in one place:
+Same setup as boulderpackagetest.com: the form posts to `/api/contact`, a small server-side
+handler in `worker.js`, which emails the enquiry through [Resend](https://resend.com).
 
-```js
-var FORM_ENDPOINT = 'https://formsubmit.co/ajax/inquire@embolizationinc.com';
-```
+- **From:** `website@embolizationinc.com` · **Reply-To:** the visitor's email, so Reply goes to them
+- **To:** the `TO` list at the top of `worker.js` — edit it there
+- **Needs:** the secret `RESEND_API_KEY` set on the Cloudflare Worker, and `embolizationinc.com`
+  verified as a sending domain in Resend
+- **Spam:** the hidden `_honey` field is checked in the browser and again on the server
+- **Failure:** the visitor gets a pre-filled `mailto:` link to `inquire@embolizationinc.com`
 
-It posts JSON, shows an inline success state, and on any failure falls back to a pre-filled
-`mailto:` link so a visitor is never left with a dead button.
+The form doesn't work on the GitHub Pages staging copy (no server there); it falls back to `mailto:`.
 
-**Activation:** FormSubmit requires the destination address to be confirmed once. This was completed
-on 1 September 2026, so the form delivers to `inquire@embolizationinc.com`. If the destination address
-ever changes, the new address needs the same one-time confirmation.
-
-To move to another provider — Formspree, HubSpot, a serverless function — change that one constant.
-Nothing else depends on it.
-
-A hidden `_honey` honeypot field filters bots. Real visitors never see it; submissions with it filled
-are dropped client-side.
+FormSubmit was used before December 2026 and is no longer involved.
 
 ---
 

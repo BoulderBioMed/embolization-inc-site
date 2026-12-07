@@ -1,0 +1,14 @@
+// Cloudflare Worker config for embolizationinc.com.
+// The site itself is static files served from the repo root; worker.js only
+// handles /api/* (the contact form) and hands everything else to the files.
+{
+  "name": "embolization-inc-site",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "observability": { "enabled": true }
+}

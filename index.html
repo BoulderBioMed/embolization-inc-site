@@ -511,7 +511,7 @@
         </ul>
       </div>
 
-      <!-- Endpoint is defined once, in assets/js/main.js (FORM_ENDPOINT). -->
+      <!-- Posts to /api/contact (worker.js), which emails via Resend. -->
       <form class="contact" id="contactForm" method="POST" novalidate>
         <div class="row">
           <div class="field">
@@ -545,9 +545,6 @@
           <textarea id="message" name="message" rows="4" placeholder="Optional"></textarea>
         </div>
         <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <input type="hidden" name="_subject" value="Website enquiry — embolizationinc.com">
-        <input type="hidden" name="_captcha" value="false">
-        <input type="hidden" name="_template" value="table">
         <button class="btn btn-primary" type="submit" id="submitBtn">Submit request</button>
         <div class="formstatus" id="formStatus" role="status" aria-live="polite"></div>
         <p class="formnote">We'll reply from <a href="mailto:inquire@embolizationinc.com">inquire@embolizationinc.com</a>.
@@ -668,6 +665,6 @@
   </div>
 </footer>
 
-<script src="assets/js/main.js?v=88de03a9"></script>
+<script src="assets/js/main.js?v=20261207"></script>
 </body>
 </html>

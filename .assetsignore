@@ -5,3 +5,8 @@
 README.md
 NEXT-STEPS.md
 vercel.json
+worker.js
+wrangler.jsonc
+.wrangler
+.git
+node_modules

@@ -2,17 +2,15 @@
    Plain JS, no dependencies. */
 
 /* ---------------------------------------------------------------
-   CONTACT FORM ENDPOINT — the one line to change.
+   CONTACT FORM ENDPOINT
 
-   Default is FormSubmit (formsubmit.co), which needs no account:
-   the FIRST submission triggers a one-time confirmation email to
-   inquire@embolizationinc.com. Click the link in it once and the
-   form is live from then on.
+   The form posts to /api/contact, handled by worker.js on Cloudflare,
+   which emails the enquiry through Resend — the same setup as
+   boulderpackagetest.com. Recipients are listed in worker.js.
 
-   To move to another provider (Formspree, HubSpot, a serverless
-   function), replace this URL. Nothing else needs to change.
+   On any failure the visitor gets a pre-filled mailto: link instead.
 --------------------------------------------------------------- */
-var FORM_ENDPOINT = 'https://formsubmit.co/ajax/inquire@embolizationinc.com';
+var FORM_ENDPOINT = '/api/contact';
 var FALLBACK_EMAIL = 'inquire@embolizationinc.com';
 
 (function () {
@@ -92,8 +90,6 @@ var FALLBACK_EMAIL = 'inquire@embolizationinc.com';
   var btn = document.getElementById('submitBtn');
   if (!form) return;
 
-  form.setAttribute('action', FORM_ENDPOINT);
-
   var showError = function (msg) {
     status.className = 'formstatus err';
     status.innerHTML = msg;
@@ -119,7 +115,7 @@ var FALLBACK_EMAIL = 'inquire@embolizationinc.com';
     if (!form.checkValidity()) { form.reportValidity(); return; }
 
     var fd = new FormData(form);
-    if (fd.get('_honey')) return;          // bot trap
+    if (fd.get('_honey')) return;          // bot trap (also checked server-side)
     var data = Object.fromEntries(fd.entries());
 
     btn.disabled = true;
