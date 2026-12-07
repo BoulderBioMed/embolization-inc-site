@@ -57,6 +57,11 @@ async function handleContact(request, env) {
   if (!first || !last || !email) return json({ error: 'Missing required fields' }, 400);
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json({ error: 'Invalid email' }, 400);
 
+  // Full submission goes to the Worker's logs (Cloudflare → embolization-inc-site →
+  // Observability / Logs) so it can be recovered even if the email is lost.
+  console.log('[contact] received:', JSON.stringify(
+    { first_name: first, last_name: last, email, institution, interest, message }, null, 2));
+
   if (!env.RESEND_API_KEY) {
     console.error('[contact] RESEND_API_KEY is not set');
     return json({ error: 'Email not configured' }, 500);
@@ -103,7 +108,6 @@ ${fields
     return json({ error: 'Email delivery failed' }, 502);
   }
 
-  console.log('[contact] sent for', email);
   return json({ success: true });
 }
 
